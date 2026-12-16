@@ -12,7 +12,7 @@ module IgnoreChromeStorageClearRefusal
     raise unless cmd == "Storage.clearDataForOrigin"
   end
 end
-Capybara::Selenium::Driver.prepend(IgnoreChromeStorageClearRefusal)
+Capybara::Selenium::Driver::ChromeDriver.prepend(IgnoreChromeStorageClearRefusal)
 
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   driven_by :selenium, using: :headless_chrome, screen_size: [1400, 1400]
