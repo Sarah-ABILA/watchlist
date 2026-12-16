@@ -1,0 +1,11 @@
+one:
+  title: Alien
+  genre: Science-fiction
+  description: Un équipage affronte une créature à bord de son vaisseau.
+  user: one
+
+two:
+  title: Amélie
+  genre: Comédie
+  description: Une serveuse parisienne change la vie de son entourage.
+  user: two

@@ -1,18 +1,29 @@
-require 'test_helper'
+require "test_helper"
 
 class MoviePolicyTest < ActiveSupport::TestCase
-  def test_scope
+  setup do
+    @owner = users(:one)
+    @other = users(:two)
+    @movie = movies(:one)
   end
 
-  def test_show
+  test "tout utilisateur connecté peut voir et créer" do
+    assert MoviePolicy.new(@other, @movie).show?
+    assert MoviePolicy.new(@other, @movie).create?
+    assert MoviePolicy.new(@other, @movie).new?
   end
 
-  def test_create
+  test "le propriétaire peut modifier et supprimer" do
+    policy = MoviePolicy.new(@owner, @movie)
+    assert policy.edit?
+    assert policy.update?
+    assert policy.destroy?
   end
 
-  def test_update
-  end
-
-  def test_destroy
+  test "un autre utilisateur ne peut ni modifier ni supprimer" do
+    policy = MoviePolicy.new(@other, @movie)
+    assert_not policy.edit?
+    assert_not policy.update?
+    assert_not policy.destroy?
   end
 end
